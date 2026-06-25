@@ -1,0 +1,22 @@
+[build]
+  publish = "."
+
+# Proxy API to your backend (replace the URL below with your real backend origin)
+[[redirects]]
+  from = "/api/*"
+  to = "https://your-backend.example.com/api/:splat"
+  status = 200
+  force = true
+
+# Optional health check proxy
+[[redirects]]
+  from = "/health"
+  to = "https://your-backend.example.com/health"
+  status = 200
+  force = true
+
+# Redirect all routes to index.html for SPA-like navigation
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,18 @@
+{
+  "name": "smart-health-suite-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend API and static hosting for Smart Health Suite (serves ./frontend)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:3001": "powershell -Command \"$env:PORT=3001; node server.js\"",
+    "start:3002": "powershell -Command \"$env:PORT=3002; node server.js\"",
+    "start:random": "powershell -Command \"$env:PORT=0; node server.js\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "morgan": "^1.10.0"
+  }
+}

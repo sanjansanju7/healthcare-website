@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Health Suite</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Smart Health Suite</h1>
+    <p class="tagline">Early prediction, guidance, monitoring, and adherence</p>
+  </header>
+
+  <nav class="tabs">
+    <button data-target="#disease" class="tab active">Disease Prediction</button>
+    <button data-target="#chatbot" class="tab">Health Chatbot</button>
+    <button data-target="#band" class="tab">Smart Band Dashboard</button>
+    <button data-target="#reminders" class="tab">Drug Reminder</button>
+    <button data-target="#nearby" class="tab">Nearby Care</button>
+  </nav>
+
+  <main>
+    <!-- Disease Prediction -->
+    <section id="disease" class="panel visible">
+      <h2>AI-based Disease Prediction</h2>
+      <p class="sub">Demo-only risk screener. Not for clinical use.</p>
+      <form id="disease-form" class="card form-grid">
+        <div class="field">
+          <label>Age</label>
+          <input type="number" id="age" min="0" placeholder="e.g., 45" required />
+        </div>
+        <div class="field">
+          <label>BMI</label>
+          <input type="number" id="bmi" step="0.1" min="0" placeholder="e.g., 28.5" required />
+        </div>
+        <div class="field">
+          <label>Systolic BP (mmHg)</label>
+          <input type="number" id="sbp" min="0" placeholder="e.g., 138" required />
+        </div>
+        <div class="field">
+          <label>Diastolic BP (mmHg)</label>
+          <input type="number" id="dbp" min="0" placeholder="e.g., 90" required />
+        </div>
+        <div class="field">
+          <label>Fasting Glucose (mg/dL)</label>
+          <input type="number" id="glucose" min="0" placeholder="e.g., 120" required />
+        </div>
+        <div class="field">
+          <label>Total Cholesterol (mg/dL)</label>
+          <input type="number" id="chol" min="0" placeholder="e.g., 210" required />
+        </div>
+        <div class="field">
+          <label>Smoker</label>
+          <select id="smoker">
+            <option value="no">No</option>
+            <option value="yes">Yes</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Activity Level</label>
+          <select id="activity">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Family History</label>
+          <select id="family">
+            <option value="none">None</option>
+            <option value="diabetes">Diabetes</option>
+            <option value="heart">Heart Disease</option>
+            <option value="cancer">Cancer</option>
+            <option value="multiple">Multiple</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Predict Risk</button>
+          <button type="reset" class="btn">Reset</button>
+          <button type="button" id="disease-demo" class="btn ghost">Quick Demo Fill</button>
+        </div>
+      </form>
+      <div id="disease-result" class="card result"></div>
+    </section>
+
+    <!-- Nearby Care -->
+    <section id="nearby" class="panel">
+      <h2>Nearby Medical Stores and Clinics</h2>
+      <p class="sub">Enter a city to view pharmacies and clinics using Google Maps.</p>
+      <div class="card" style="display:flex; gap:8px; align-items:center;">
+        <input id="nearby-city" type="text" placeholder="Enter city (e.g., Bengaluru, India)" style="flex:1;" />
+        <button id="nearby-search" class="btn primary">Search</button>
+        <a id="nearby-open" class="btn ghost" href="#" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <div class="card" style="padding:0; overflow:hidden; margin-top:10px;">
+        <iframe id="nearby-map" title="Nearby care map" style="width:100%; height:420px; border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="sub" id="nearby-status" style="margin-top:8px;"></div>
+    </section>
+
+    <!-- Health Chatbot -->
+    <section id="chatbot" class="panel">
+      <h2>Smart Health Chatbot</h2>
+      <p class="sub">First-aid tips, medication guidance, and connecting to doctors.</p>
+      <div class="card" style="margin-bottom:10px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <label for="chat-lang" style="color:#9ca3af;">Voice language</label>
+        <select id="chat-lang">
+          <option value="en-IN">English (India)</option>
+          <option value="hi-IN">Hindi</option>
+          <option value="kn-IN">Kannada</option>
+          <option value="te-IN">Telugu</option>
+          <option value="ta-IN">Tamil</option>
+        </select>
+        <button id="mic-toggle" class="btn">🎤 Start Voice</button>
+        <label style="display:flex; align-items:center; gap:6px; color:#9ca3af;">
+          <input type="checkbox" id="speak-replies" checked /> Speak replies
+        </label>
+      </div>
+      <div class="chat card">
+        <div id="chat-window" class="chat-window" aria-live="polite"></div>
+        <div class="chat-input">
+          <input id="chat-text" type="text" placeholder="Ask about first-aid, medicines, or doctors..." />
+          <button id="chat-send" class="btn primary">Send</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Band Dashboard -->
+    <section id="band" class="panel">
+      <h2>Smart Band for Rural Areas</h2>
+      <p class="sub">Simulated vitals with alerts. Works offline for demo.</p>
+      <div class="grid">
+        <div class="card stat">
+          <div class="label">Heart Rate</div>
+          <div class="value"><span id="hr">--</span> bpm</div>
+          <div id="hr-alert" class="alert"></div>
+        </div>
+        <div class="card stat">
+          <div class="label">SpO₂</div>
+          <div class="value"><span id="spo2">--</span>%</div>
+          <div id="spo2-alert" class="alert"></div>
+        </div>
+        <div class="card stat">
+          <div class="label">Blood Pressure</div>
+          <div class="value"><span id="bp">--/--</span> mmHg</div>
+          <div id="bp-alert" class="alert"></div>
+        </div>
+        <div class="card stat">
+          <div class="label">Glucose</div>
+          <div class="value"><span id="glu">--</span> mg/dL</div>
+          <div id="glu-alert" class="alert"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="export-report" class="btn">Export Report (JSON)</button>
+        <button id="band-toggle" class="btn ghost">Pause</button>
+      </div>
+      <pre id="report-preview" class="card pre"></pre>
+    </section>
+
+    <!-- Drug Reminder -->
+    <section id="reminders" class="panel">
+      <h2>Drug Reminder (with Local Language Voice)</h2>
+      <p class="sub">Add medicines and receive on-time, local-language reminders.</p>
+      <form id="reminder-form" class="card form-grid">
+        <div class="field">
+          <label>Medicine Name</label>
+          <input type="text" id="med-name" placeholder="e.g., Metformin" required />
+        </div>
+        <div class="field">
+          <label>Dosage</label>
+          <input type="text" id="med-dose" placeholder="e.g., 500 mg" required />
+        </div>
+        <div class="field">
+          <label>Time (24h)</label>
+          <input type="time" id="med-time" required />
+        </div>
+        <div class="field">
+          <label>Language</label>
+          <select id="voice-lang">
+            <option value="en-IN">English (India)</option>
+            <option value="hi-IN">Hindi</option>
+            <option value="kn-IN">Kannada</option>
+            <option value="te-IN">Telugu</option>
+            <option value="ta-IN">Tamil</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button type="submit" class="btn primary">Add Reminder</button>
+        </div>
+      </form>
+      <div class="actions" style="margin-top:10px;">
+        <button type="button" id="reminder-test" class="btn ghost">Test Voic e Reminder</button>
+      </div>
+      <div class="card">
+        <h3>Your Reminders</h3>
+        <ul id="reminder-list" class="list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div>Demo only. Not medical advice. If emergency, call local services.</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
